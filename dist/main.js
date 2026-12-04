@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
-import os from "node:os";
 import childProcess from "node:child_process";
+import os from "node:os";
 import fs from "node:fs/promises";
 import path, { basename, posix } from "node:path";
 import * as events from "events";
@@ -133,10 +133,6 @@ var NpmCallError = class extends Error {
 		this.name = "NpmCallError";
 	}
 };
-//#endregion
-//#region src/results.ts
-const INITIAL = "initial";
-const DIFFERENT = "different";
 //#endregion
 //#region src/npm/call-npm-cli.ts
 const VIEW = "view";
@@ -652,10 +648,14 @@ var require_valid = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = valid;
 }));
 //#endregion
-//#region src/compare-and-publish/compare-versions.ts
+//#region src/results.ts
 var import_diff = /* @__PURE__ */ __toESM(require_diff(), 1);
 var import_gt = /* @__PURE__ */ __toESM(require_gt(), 1);
 var import_valid = /* @__PURE__ */ __toESM(require_valid(), 1);
+const INITIAL = "initial";
+const DIFFERENT = "different";
+//#endregion
+//#region src/compare-and-publish/compare-versions.ts
 /**
 * Compare previously published versions with the package's current version.
 *
