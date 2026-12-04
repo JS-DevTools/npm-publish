@@ -27,7 +27,11 @@ export interface NpmViewData {
   "dist-tags": Record<string, string>;
   versions: string[];
 }
-export interface NpmPublishData {
+export type NpmPublishData =
+  | NpmPublishPackageData
+  | Partial<Record<string, NpmPublishPackageData>>;
+
+export interface NpmPublishPackageData {
   id: string;
   files: { path: string; size: number }[];
 }

@@ -10,6 +10,7 @@ import {
 import type { PackageManifest } from "../read-manifest.js";
 import { compareVersions, type VersionComparison } from "./compare-versions.js";
 import { getPublishArguments, getViewArguments } from "./get-arguments.js";
+import { getPackagePublishData } from "./get-package-publish-data.js";
 
 export interface PublishResult extends VersionComparison {
   id: string | undefined;
@@ -70,7 +71,7 @@ export async function compareAndPublish(
     throw publishCall.error;
   }
 
-  const { successData: publishData } = publishCall;
+  const publishData = getPackagePublishData(name, publishCall.successData);
 
   return {
     id: isDryRun && !comparison.type ? undefined : publishData?.id,
