@@ -197,6 +197,12 @@ jobs:
           echo "::error::Expected release type to be 'patch', got '${{ steps.action-publish-dry-before.outputs.type }}'"
           exit 1
 
+      - name: Check id output
+        if: ${{ steps.action-publish-dry-before.outputs.id != '@jsdevtools/fixture@0.0.3' }}
+        run: |
+          echo "::error::Expected id to be '@jsdevtools/fixture@0.0.3', got '${{ steps.action-publish-dry-before.outputs.id }}'"
+          exit 1
+
       - id: action-publish
         name: Publish a new version
         uses: ./
@@ -209,6 +215,12 @@ jobs:
         if: ${{ steps.action-publish.outputs.type != 'patch' }}
         run: |
           echo "::error::Expected release type to be 'patch', got '${{ steps.action-publish.outputs.type }}'"
+          exit 1
+
+      - name: Check id output
+        if: ${{ steps.action-publish.outputs.id != '@jsdevtools/fixture@0.0.3' }}
+        run: |
+          echo "::error::Expected id to be '@jsdevtools/fixture@0.0.3', got '${{ steps.action-publish.outputs.id }}'"
           exit 1
 
       - id: action-publish-dry-after
