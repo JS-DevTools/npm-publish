@@ -2,8 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 import semverValid from "semver/functions/valid.js";
-import type { ReadEntry } from "tar";
-import { list as tarList } from "tar/list";
+import { list as tarList } from "tar";
 import validatePackageName from "validate-npm-package-name";
 
 import * as errors from "./errors.js";
@@ -61,24 +60,27 @@ const readPackageJson = async (...pathSegments: string[]): Promise<string> => {
 };
 
 const readTarballPackageJson = async (file: string): Promise<string> => {
-  const data: Buffer[] = [];
-  const onReadEntry = (entry: ReadEntry) => {
-    if (entry.path === "package/package.json") {
-      entry.on("data", (chunk) => data.push(chunk));
-    }
-  };
+  let contents: string | undefined;
 
   try {
-    await tarList({ file, onReadEntry });
+    await tarList(
+      {
+        file,
+        onEntry: async (entry) => {
+          contents = await entry.text();
+        },
+      },
+      ["package/package.json"]
+    );
 
-    if (data.length === 0) {
+    if (contents === undefined) {
       throw new Error("package.json not found inside archive");
     }
   } catch (error) {
     throw new errors.PackageTarballReadError(file, error);
   }
 
-  return Buffer.concat(data).toString();
+  return contents;
 };
 
 /**
