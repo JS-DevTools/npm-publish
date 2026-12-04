@@ -718,6 +718,29 @@ function getPublishArguments(packageSpec, options) {
 	return publishArguments;
 }
 //#endregion
+//#region src/compare-and-publish/get-package-publish-data.ts
+/**
+* Get a package's data from the output of `npm publish --json`.
+*
+* @param name The package name.
+* @param publishData The parsed output of `npm publish --json`.
+* @returns The package's publish data.
+*/
+function getPackagePublishData(name, publishData) {
+	if (publishData === void 0 || isPackagePublishData(publishData)) return publishData;
+	return publishData[name];
+}
+/**
+* Check whether `npm publish --json` output is at the top level, as in npm
+* <11.19.
+*
+* @param publishData The parsed output of `npm publish --json`.
+* @returns True if the output is not nested under the package name.
+*/
+function isPackagePublishData(publishData) {
+	return typeof publishData.id === "string";
+}
+//#endregion
 //#region src/compare-and-publish/compare-and-publish.ts
 /**
 * Get the currently published versions of a package and publish if needed.
@@ -747,7 +770,7 @@ async function compareAndPublish(manifest, options, environment) {
 		error: void 0
 	};
 	if (publishCall.error && publishCall.errorCode !== "EPUBLISHCONFLICT") throw publishCall.error;
-	const { successData: publishData } = publishCall;
+	const publishData = getPackagePublishData(name, publishCall.successData);
 	return {
 		id: isDryRun && !comparison.type ? void 0 : publishData?.id,
 		files: publishData?.files ?? [],
