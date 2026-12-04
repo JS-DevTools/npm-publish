@@ -5,10 +5,7 @@
     "target": "es2023",
     "module": "nodenext",
     "moduleResolution": "nodenext",
-    "declaration": true,
-    "sourceMap": true,
-    "rootDir": "src",
-    "outDir": "lib",
+    "noEmit": true,
     "types": ["node"]
   },
   "include": ["src/**/*.ts"]

@@ -16,7 +16,6 @@ export default defineConfig(
             "prettier.config.js",
             "vitest.config.ts",
             "action.js",
-            "bin/npm-publish.js",
           ],
         },
       },
@@ -35,5 +34,5 @@ export default defineConfig(
       "jsdoc/tag-lines": "off",
     },
   },
-  globalIgnores(["dist/**", "lib/**", "coverage/**"])
+  globalIgnores(["dist/**", "coverage/**"])
 );
