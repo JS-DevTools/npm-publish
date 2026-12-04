@@ -1,6 +1,6 @@
 import os from "node:os";
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import * as errors from "../errors.js";
 import * as subject from "../normalize-options.js";
@@ -194,7 +194,7 @@ describe("normalizeOptions", () => {
     });
 
     it("should pass through the logger and a temporary directory", () => {
-      const logger = { debug: (message) => void message } as Logger;
+      const logger: Logger = { error: vi.fn(), debug: vi.fn() };
       const temporaryDirectory = "/some/temp/dir";
 
       const result = subject.normalizeOptions(manifest, {
