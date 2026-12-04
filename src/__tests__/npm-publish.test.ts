@@ -25,13 +25,15 @@ describe("npmPublish", () => {
 
     const manifest = { name: "fizzbuzz", version: "1.2.3" } as PackageManifest;
 
+    const logger: Logger = { error: vi.fn(), debug: vi.fn() };
+
     const normalizedOptions = {
       registry: new URL("http://example.com"),
       tag: { value: "latest" },
       access: { value: "public" },
       dryRun: { value: false },
       strategy: { value: "upgrade" },
-      logger: { debug: (message: string) => void message } as Logger,
+      logger,
     } as NormalizedOptions;
 
     const publishResult: PublishResult = {

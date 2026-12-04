@@ -28,8 +28,7 @@ export interface NpmViewData {
   versions: string[];
 }
 export type NpmPublishData =
-  | NpmPublishPackageData
-  | Partial<Record<string, NpmPublishPackageData>>;
+  NpmPublishPackageData | Partial<Record<string, NpmPublishPackageData>>;
 
 export interface NpmPublishPackageData {
   id: string;
@@ -76,8 +75,7 @@ export async function callNpmCli<CommandT extends string>(
     successData = parseJson(stdout) as SuccessData<CommandT> | undefined;
   } else {
     const errorPayload = parseJson(stdout, stderr) as
-      | { error?: { code?: unknown } }
-      | undefined;
+      { error?: { code?: unknown } } | undefined;
 
     if (typeof errorPayload?.error?.code === "string") {
       errorCode = errorPayload.error.code.toUpperCase();

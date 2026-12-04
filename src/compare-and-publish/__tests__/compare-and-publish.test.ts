@@ -17,7 +17,7 @@ vi.mock("../get-arguments");
 vi.mock("../get-package-publish-data");
 
 describe("compareAndPublish", () => {
-  const logger = { debug: (message: string) => void message } as Logger;
+  const logger: Logger = { error: vi.fn(), debug: vi.fn() };
   const environment: NpmCliEnvironment = { foo: "bar" };
   const npmViewResult = { versions: ["0.0.1"], "dist-tags": {} };
   const npmPublishResult = {

@@ -36,8 +36,6 @@
   },
   "devDependencies": {
     "@actions/core": "^3.0.1",
-    "@emnapi/core": "^1.11.3",
-    "@emnapi/runtime": "^1.11.3",
     "@mcous/eslint-config": "^0.9.2",
     "@mcous/prettier-config": "^0.4.0",
     "@mcous/typescript-config": "^0.5.0",
