@@ -15,8 +15,8 @@ importers:
         specifier: 7.8.6
         version: 7.8.6
       tar:
-        specifier: 8.1.2
-        version: 8.1.2
+        specifier: 8.2.3
+        version: 8.2.3
       validate-npm-package-name:
         specifier: ^8.0.0
         version: 8.0.0
@@ -1233,8 +1233,8 @@ packages:
     resolution: {integrity: sha512-SlyRoSkdh1dYP0PzclLE7r0M9sgbFKKMFXpFRUMNuKhQSbC6VQIGzq3E0qsfvGJaUFJPGv6Ws1NZ/haTAjfbMA==}
     engines: {node: '>=12'}
 
-  tar@8.1.2:
-    resolution: {integrity: sha512-yzdgDKPqRFlEYBtTJVP91hT2zyTwadRzAALlGccmGhNYucV2iJyShQLTdSAh/YY9efLmjNjkktsvAwhVg6Sifw==}
+  tar@8.2.3:
+    resolution: {integrity: sha512-we+Kl9CewW7UKfWyucbG0RaTM19pAroyV7nb1+/nW39rv04rj3Re08IAdsSACxGDbQLWbwTDuToWT0nWVJHBeQ==}
     engines: {node: '>=22'}
 
   tinybench@6.2.5:
@@ -2556,7 +2556,7 @@ snapshots:
 
   strip-indent@4.1.1: {}
 
-  tar@8.1.2: {}
+  tar@8.2.3: {}
 
   tinybench@6.2.5: {}
 
